@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800&family=Inter:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+  --bg: #0a0e0a;
+  --card: #0f1a0f;
+  --card2: #131f13;
+  --green: #00ff6a;
+  --green2: #00c44f;
+  --green3: #004d1f;
+  --amber: #f5c518;
+  --muted: #4a6b4a;
+  --text: #c8e6c8;
+  --border: #1e3a1e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* scanline overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent, transparent 2px,
+    rgba(0,255,106,0.012) 2px, rgba(0,255,106,0.012) 4px
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ── ODOMETER ── */
+/* CELL_H in Odometer.tsx must equal this height value (80px) */
+.odo-wrap {
+  position: relative;
+  width: clamp(42px, 7.5vw, 60px);
+  height: 80px;           /* The height of exactly ONE digit */
+  overflow: hidden;       /* This hides the 9,8,7,6... list */
+  background: #0f1a0f;
+  border: 1px solid #1e3a1e;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+}
+
+.odo-wrap {/*
+  position: relative;
+  width: clamp(42px, 7.5vw, 66px);
+  height: 80px;           
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);*/
+}
+.odo-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(10,14,10,.88) 0%, transparent 28%,
+    transparent 72%, rgba(10,14,10,.88) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.odo-reel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  /*bottom: 0; /* This is the most important line */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.odo-digit {
+  height: 80px; /* Must match CELL_H in your TSX */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(24px, 4vw, 42px);
+  font-weight: 700;
+  color: #00ff6a;
+}
+
+
+.odo-sep {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(18px, 3.2vw, 30px);
+  font-weight: 700;
+  color: var(--green3);
+  align-self: center;
+  padding-bottom: 6px;
+  margin: 0 1px;
+}
+
+/* ── MAP ── */
+.county-cell {
+  cursor: pointer;
+  transition: filter 0.12s;
+}
+.county-cell:hover { filter: brightness(1.4); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--green3); border-radius: 2px; }
+
+/* ── PULSE ANIMATION ── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
+  50% { opacity: .4; transform: translateY(-50%) scale(.6); }
+}
+
+/* ── SLIDE IN ── */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.slide-in { animation: slideIn .4s ease; }
+
+
+
