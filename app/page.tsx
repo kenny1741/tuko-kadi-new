@@ -41,10 +41,14 @@ export default function Home() {
 
     async function loadAuthoritativeData() {
       try {
+        const { data: registrations, count, error } = await supabase!
+  .from('registrations')
+  .select('county', { count: 'exact' })
+        /*
         const { data: registrations, count, error } = await supabase
           .from('registrations')
           .select('county', { count: 'exact' })
-
+*/
         if (error) throw error
 
         const dbTotal = count ?? registrations?.length ?? 0
@@ -126,7 +130,7 @@ export default function Home() {
 
       if (SUPABASE_CONFIGURED && supabase) {
         // Check for fingerprint existence
-        const { data: existing } = await supabase
+        const { data: existing } = await supabase!
           .from('registrations')
           .select('id')
           .eq('fingerprint', fingerprint)
