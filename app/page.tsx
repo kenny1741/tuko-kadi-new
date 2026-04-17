@@ -88,7 +88,7 @@ export default function Home() {
       )
       .subscribe()
 
-    return () => { supabase.removeChannel(channel) }
+    return () => { supabase!.removeChannel(channel) }
   }, [])
 
   // 3. Stats Calculator
